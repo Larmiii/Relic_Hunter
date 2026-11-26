@@ -1,3 +1,6 @@
+import json
+import os
+
 from agentscope.agents import DialogAgent, UserAgent
 import agentscope
 from agentscope.message import Msg
@@ -17,7 +20,12 @@ def rag(prompt_origin):
 
 
 def history_chatter(prompt):
-    agentscope.init(model_configs="./Scope/agentscope_config.json")
+    with open("./Scope/agentscope_config.json", encoding="utf-8") as config:
+        model_configs = json.load(config)
+    api_key = os.environ["DASHSCOPE_API_KEY"]
+    for model_config in model_configs:
+        model_config["api_key"] = api_key
+    agentscope.init(model_configs=model_configs)
 
     query_str = prompt
     content_str = ''

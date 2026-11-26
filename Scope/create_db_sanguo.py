@@ -11,7 +11,7 @@ client = chromadb.PersistentClient(path="./db_history")
 
 
 embedding = DashScopeEmbeddings(
-    model="text-embedding-v1", dashscope_api_key="sk-8ab06c37faff4235a7340879b8103b88")
+    model="text-embedding-v1", dashscope_api_key=os.environ["DASHSCOPE_API_KEY"])
 
 
 dir_path = []
